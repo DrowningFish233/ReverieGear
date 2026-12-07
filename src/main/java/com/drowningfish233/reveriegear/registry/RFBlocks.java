@@ -22,7 +22,8 @@ public final class RFBlocks {
     public static final DeferredBlock<GearForgeBlock> GEAR_FORGE = BLOCKS.register("gear_forge",
             () -> new GearForgeBlock(BlockBehaviour.Properties.of()
                     .strength(3.5F, 6.0F)
-                    .sound(SoundType.WOOD)));
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GearForgeBlockEntity>> GEAR_FORGE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("gear_forge",

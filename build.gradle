@@ -115,7 +115,7 @@ def optionalMods = [
 ]
 
 dependencies {
-    implementation files('libs/silent-gear-1.21.1-neoforge-4.2.1.1.jar')
+    implementation files('libs/silent-gear-1.21.1-neoforge-4.2.6.jar')
     implementation files('libs/silent-lib-1.21-neoforge-10.3.1.jar')
 
     compileOnly files('libs/confluence_magic_lib-0.0.8.jar')

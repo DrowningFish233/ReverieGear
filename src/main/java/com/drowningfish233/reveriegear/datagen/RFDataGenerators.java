@@ -9,5 +9,6 @@ public final class RFDataGenerators {
     public static void gatherData(GatherDataEvent event) {
         event.getGenerator().addProvider(event.includeClient(), new RFLanguageProvider(event.getGenerator().getPackOutput(), "en_us"));
         event.getGenerator().addProvider(event.includeClient(), new RFLanguageProvider(event.getGenerator().getPackOutput(), "zh_cn"));
+        event.getGenerator().addProvider(event.includeServer(), new ModItemTagProvider(event.getGenerator().getPackOutput(), event.getLookupProvider(), event.getExistingFileHelper()));
     }
 }

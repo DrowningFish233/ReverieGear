@@ -31,14 +31,14 @@ empty placeholder item keeps the ids valid.
 [[dependencies.${mod_id}]]
     modId="silentgear"
     type="required"
-    versionRange="[4.2.0,)"
+    versionRange="[4.2.6,)"
     ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="silentlib"
     type="required"
-    versionRange="[10.3.0,)"
+    versionRange="[10.6,)"
     ordering="AFTER"
     side="BOTH"
 
