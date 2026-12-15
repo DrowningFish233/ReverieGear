@@ -76,6 +76,10 @@ public final class ForgeRequirement {
         GearForgeLogic.lockSilentGear();
         try {
             return predicate.test(stack);
+        } catch (RuntimeException ignored) {
+            // Some Silent Gear ingredient implementations can throw while inspecting
+            // unusual stacks. Treat those stacks as not matching this requirement.
+            return false;
         } finally {
             GearForgeLogic.unlockSilentGear();
         }

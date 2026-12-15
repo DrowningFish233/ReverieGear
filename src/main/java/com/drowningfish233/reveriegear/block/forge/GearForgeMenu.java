@@ -355,7 +355,6 @@ public class GearForgeMenu extends AbstractContainerMenu implements ContainerDat
         if (!dirty && sameStacks(snapshot, lastSnapshot)) {
             return;
         }
-        dirty = false;
 
         refreshActions();
         ejectRejected();
@@ -363,6 +362,7 @@ public class GearForgeMenu extends AbstractContainerMenu implements ContainerDat
         refreshHint();
 
         lastSnapshot = snapshot();
+        dirty = false;
     }
 
     private void resolveActiveBlueprint() {
@@ -435,13 +435,23 @@ public class GearForgeMenu extends AbstractContainerMenu implements ContainerDat
 
     private void ejectRejected() {
         List<ForgeRequirement> requirements = requirements();
-        for (int i = 0; i < GearForgeLogic.REQUIREMENT_COUNT; i++) {
+        // Eject from the highest slot down so items in slots that are no longer
+        // part of the current blueprint are always returned first, even if a
+        // requirement check on a lower active slot fails unexpectedly.
+        for (int i = GearForgeLogic.REQUIREMENT_COUNT - 1; i >= 0; i--) {
             Slot slot = this.getSlot(GearForgeLogic.REQUIREMENT_MENU_START + i);
             ItemStack stack = slot.getItem();
             if (stack.isEmpty()) {
                 continue;
             }
-            boolean accepted = i < requirementCount && i < requirements.size() && requirements.get(i).test(stack);
+            boolean accepted = false;
+            if (i < requirementCount && i < requirements.size()) {
+                try {
+                    accepted = requirements.get(i).test(stack);
+                } catch (RuntimeException ignored) {
+                    accepted = false;
+                }
+            }
             if (accepted) {
                 continue;
             }
